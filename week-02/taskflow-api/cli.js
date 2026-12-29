@@ -1,9 +1,21 @@
+
 import {
     addTask,
     getTasks,
     completeTask,
     deleteTask
 } from './tasks.js';
+
+function showHelp() {
+    console.log('TaskFlow CLI - Task Manager');
+    console.log('');
+    console.log('Available commands:');
+    console.log('  add "task title"  - Add a new task');
+    console.log('  list              - Show all tasks');
+    console.log('  done <id>         - Mark a task as completed');
+    console.log('  delete <id>       - Delete a task');
+    console.log('  help              - Show available commands');
+}
 
 async function runCLI() {
     const command = process.argv[2];
@@ -46,9 +58,12 @@ async function runCLI() {
             await deleteTask(id);
             console.log('Task deleted!');
 
+        } else if (command === 'help' || command === undefined) {
+            showHelp();
+
         } else {
             console.log('Invalid command.');
-            console.log('Use: add, list, done, or delete.');
+            showHelp();
         }
 
     } catch (error) {
