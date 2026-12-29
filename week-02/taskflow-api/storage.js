@@ -1,7 +1,11 @@
 
 import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const fileName = 'tasks.json';
+const currentFile = fileURLToPath(import.meta.url);
+const currentDirectory = path.dirname(currentFile);
+const fileName = path.join(currentDirectory, 'tasks.json');
 
 export async function readTasks() {
     try {
@@ -19,7 +23,7 @@ export async function readTasks() {
 export async function writeTasks(tasks) {
     try {
         const data = JSON.stringify(tasks, null, 2);
-        await writeFile(fileName, data);
+        await writeFile(fileName, data, 'utf8');
     } catch (error) {
         throw new Error('Could not save tasks.');
     }
