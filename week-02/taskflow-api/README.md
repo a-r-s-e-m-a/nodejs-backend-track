@@ -1,18 +1,24 @@
 
-# TaskFlow API and CLI - Week 2
+# TaskFlow - Week 2
 
-## Overview
+TaskFlow is a simple task management application built with Node.js. This Week 2 update adds a Command Line Interface (CLI) that allows users to manage tasks directly from the terminal.
 
-TaskFlow is a Node.js project that provides an API and a command-line task manager.
+## Features
 
-In Week 2, a CLI task manager was added to allow users to create, view, complete, and delete tasks.
+- Add new tasks.
+- View all saved tasks.
+- Mark tasks as completed.
+- Delete tasks.
+- Store tasks in a JSON file.
+- Keep tasks saved even after restarting the CLI.
+- Display helpful messages for invalid commands and inputs.
 
 ## Technologies Used
 
 - Node.js
 - JavaScript
 - JSON
-- Node.js File System (fs/promises)
+- File System (fs/promises)
 
 ## Project Structure
 
@@ -28,25 +34,20 @@ taskflow-api/
 └── README.md
 ```
 
-## CLI Features
+## Getting Started
 
-The command-line task manager supports four operations:
+Make sure Node.js is installed on your computer.
 
-1. Add a new task.
-2. List all tasks.
-3. Mark a task as completed.
-4. Delete a task.
+Open the project folder in your terminal.
 
-## How to Run
+## Running the CLI
 
-Make sure Node.js is installed.
-
-Run the following commands inside the project folder.
+You can run the CLI directly using Node.js.
 
 ### Add a task
 
 ```bash
-node cli.js add "Complete my assignment"
+node cli.js add "Learn JavaScript"
 ```
 
 ### List all tasks
@@ -67,38 +68,61 @@ node cli.js done 1
 node cli.js delete 1
 ```
 
+### Show available commands
+
+```bash
+node cli.js help
+```
+
+## Running Commands with npm
+
+You can also use the CLI script defined in package.json.
+
+```bash
+npm run cli -- add "Learn JavaScript"
+npm run cli -- list
+npm run cli -- done 1
+npm run cli -- delete 1
+npm run cli -- help
+```
+
+The `--` passes the command and its arguments to the CLI program.
+
 ## Data Storage
 
-Tasks are stored in `tasks.json`.
+Tasks are stored in `tasks.json` using asynchronous file operations.
 
-The project uses asynchronous file operations to read and write task data. Tasks remain saved when the CLI is restarted.
+The application uses reusable functions in `tasks.js` and JSON read/write functions in `storage.js`.
+
+Tasks remain saved when the CLI is closed and reopened.
 
 ## Error Handling
 
-The CLI handles:
+The CLI displays readable messages when:
 
-- Invalid commands.
-- Empty task names.
-- Invalid task IDs.
-- Tasks that cannot be found.
-- File reading and writing errors.
+- An invalid command is entered.
+- A task ID is missing or invalid.
+- A task does not exist.
+- A task title is empty.
 
 ## Testing
 
 The following operations were tested:
 
-- Adding tasks.
+- Adding a task.
 - Listing tasks.
-- Completing tasks.
-- Deleting tasks.
-- Checking task persistence after restarting the CLI.
-- Testing invalid inputs.
+- Completing a task.
+- Deleting a task.
+- Checking that tasks persist after restarting the CLI.
+- Checking help and invalid command messages.
 
-## Week 2 Learning Outcomes
+## Learning Outcomes
 
-- Working with asynchronous JavaScript.
-- Using Node.js file system operations.
-- Reading and writing JSON files.
-- Creating reusable functions.
-- Handling command-line arguments.
-- Handling errors in Node.js.
+Through this project, I practiced:
+
+- Building a Node.js command-line application.
+- Using asynchronous file operations.
+- Reading and writing JSON data.
+- Creating reusable JavaScript functions.
+- Handling user input and errors.
+- Working with Git and GitHub.
